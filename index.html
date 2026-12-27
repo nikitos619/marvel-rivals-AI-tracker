@@ -1,476 +1,196 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MARVEL RIVALS // META TRACKER S11.5</title>
-  <style>
-    :root {
-      --bg: #0E1015;
-      --surface: #161922;
-      --surface-alt: #1E222D;
-      --border: #2C3240;
-      --text: #F4F4F0;
-      --muted: #98A0AE;
-      --gold: #F5C518;
-      --crimson: #E62429;
-      --vanguard: #3B82F6;
-      --duelist: #EF4444;
-      --strategist: #10B981;
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Rivals Database — фанатская энциклопедия и аналитика Marvel Rivals.">{
+  "meta": {
+    "title": "Rivals Database",
+    "version": "0.1.0",
+    "updated": "Демонстрационный набор — 27.12.2026",
+    "source": "Показатели в этой сборке демонстрационные. Замените их данными из выбранного статистического источника.",
+    "note": "Неофициальный фанатский проект. Не связан с Marvel или NetEase."
+  },
+  "heroes": [
+    {
+      "id": "spider-man",
+      "name": "Человек-паук",
+      "realName": "Питер Паркер",
+      "role": "Дуэлянт",
+      "winRate": 52.4,
+      "pickRate": 12.8,
+      "portrait": "SP",
+      "description": "Питер Паркер использует паутину, ловкость и чувство опасности, чтобы контролировать пространство и быстро вступать в бой.",
+      "abilities": [
+        "Паутинный выстрел",
+        "Паучье чутьё",
+        "Удар с разворота"
+      ],
+      "teamUps": [
+        "Совместная атака с союзниками-паучьими героями"
+      ],
+      "demo": true
+    },
+    {
+      "id": "venom",
+      "name": "Веном",
+      "realName": "Эдди Брок",
+      "role": "Авангард",
+      "winRate": 50.8,
+      "pickRate": 8.4,
+      "portrait": "VN",
+      "description": "Симбиот наделяет Эдди Брока огромной силой, выносливостью и способностью создавать органические щупальца.",
+      "abilities": [
+        "Клеточная броня",
+        "Симбиотический удар",
+        "Бездна"
+      ],
+      "teamUps": [
+        "Симбиотическая синергия"
+      ],
+      "demo": true
+    },
+    {
+      "id": "luna-snow",
+      "name": "Луна Сноу",
+      "realName": "Села Мин",
+      "role": "Стратег",
+      "winRate": 53.1,
+      "pickRate": 9.7,
+      "portrait": "LS",
+      "description": "Поп-звезда и героиня, управляющая льдом. Поддерживает союзников и мешает противникам.",
+      "abilities": [
+        "Ледяной выстрел",
+        "Абсолютный ноль",
+        "Судьба звезды"
+      ],
+      "teamUps": [
+        "Ледяная синергия"
+      ],
+      "demo": true
+    },
+    {
+      "id": "iron-man",
+      "name": "Железный человек",
+      "realName": "Тони Старк",
+      "role": "Дуэлянт",
+      "winRate": 49.6,
+      "pickRate": 7.2,
+      "portrait": "IM",
+      "description": "Гениальный изобретатель в высокотехнологичной броне с широким набором дальнобойных атак.",
+      "abilities": [
+        "Репульсоры",
+        "Гиперскорость",
+        "Неудержимый импульс"
+      ],
+      "teamUps": [
+        "Технологическая поддержка"
+      ],
+      "demo": true
+    },
+    {
+      "id": "doctor-strange",
+      "name": "Доктор Стрэндж",
+      "realName": "Стивен Стрэндж",
+      "role": "Авангард",
+      "winRate": 51.7,
+      "pickRate": 6.9,
+      "portrait": "DS",
+      "description": "Верховный маг использует мистические артефакты и порталы для защиты команды и изменения хода боя.",
+      "abilities": [
+        "Кинжалы Денак",
+        "Плащ левитации",
+        "Портал"
+      ],
+      "teamUps": [
+        "Мистическая связь"
+      ],
+      "demo": true
+    },
+    {
+      "id": "mantis",
+      "name": "Мантис",
+      "realName": "Мантис",
+      "role": "Стратег",
+      "winRate": 54.0,
+      "pickRate": 10.1,
+      "portrait": "MN",
+      "description": "Эмпат с инопланетными способностями, усиливающая союзников и восстанавливающая их силы.",
+      "abilities": [
+        "Жизненная энергия",
+        "Успокаивающий сон",
+        "Духовное возрождение"
+      ],
+      "teamUps": [
+        "Эмпатическая синергия"
+      ],
+      "demo": true
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+  ],
+  "maps": [
+    {
+      "name": "Токио 2099",
+      "mode": "Конвергенция",
+      "winRate": 51.2
+    },
+    {
+      "name": "Йотунхейм",
+      "mode": "Доминирование",
+      "winRate": 49.8
+    },
+    {
+      "name": "Ваканда",
+      "mode": "Конвой",
+      "winRate": 52.1
+    },
+    {
+      "name": "Империя Вечной Ночи",
+      "mode": "Конвергенция",
+      "winRate": 50.6
     }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.45;
-      padding-bottom: 60px;
-    }
-
-    header {
-      background-color: var(--surface);
-      border-bottom: 2px solid var(--gold);
-    }
-
-    .halftone-bar {
-      height: 6px;
-      background-color: var(--gold);
-      background-image: radial-gradient(var(--bg) 1px, transparent 0);
-      background-size: 4px 4px;
-    }
-
-    .container {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    .header-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 0;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-tag {
-      background: var(--crimson);
-      color: #fff;
-      font-weight: 800;
-      font-size: 12px;
-      padding: 5px 12px;
-      letter-spacing: 0.08em;
-      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
-    }
-
-    h1 {
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    h1 span {
-      color: var(--gold);
-    }
-
-    .season-badge {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      letter-spacing: 0.05em;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 4px;
-      margin-top: 24px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .tab-btn {
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-bottom: none;
-      padding: 12px 24px;
-      font-size: 14px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      cursor: pointer;
-      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
-    }
-
-    .tab-btn.active {
-      background: var(--gold);
-      color: var(--bg);
-      border-color: var(--gold);
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: none;
-    }
-
-    .role-filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .role-btn {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .role-btn.active {
-      border-color: var(--gold);
-      background: var(--surface-alt);
-      color: var(--gold);
-    }
-
-    .search-box {
-      min-width: 260px;
-      flex-grow: 1;
-      max-width: 360px;
-    }
-
-    .search-box input {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 9px 12px;
-      font-size: 13px;
-      outline: none;
-    }
-
-    .search-box input:focus {
-      border-color: var(--gold);
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-top: none;
-      background: var(--surface);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 14px;
-    }
-
-    th {
-      background: var(--surface-alt);
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border);
-      cursor: pointer;
-      user-select: none;
-    }
-
-    th:hover {
-      color: var(--gold);
-    }
-
-    td {
-      padding: 11px 16px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    tr.hero-row {
-      cursor: pointer;
-    }
-
-    tr.hero-row:hover {
-      background: var(--surface-alt);
-    }
-
-    .hero-name {
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .role-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 7px;
-      text-transform: uppercase;
-      border: 1px solid;
-    }
-
-    .role-Vanguard { color: var(--vanguard); border-color: var(--vanguard); }
-    .role-Duelist { color: var(--duelist); border-color: var(--duelist); }
-    .role-Strategist { color: var(--strategist); border-color: var(--strategist); }
-
-    .tier-badge {
-      display: inline-block;
-      width: 24px;
-      text-align: center;
-      font-weight: 900;
-      font-size: 12px;
-      padding: 2px 0;
-      background: var(--bg);
-      border: 1px solid var(--border);
-    }
-
-    .tier-S { color: var(--gold); border-color: var(--gold); }
-    .tier-A { color: #38BDF8; border-color: #38BDF8; }
-    .tier-B { color: var(--muted); }
-    .tier-C, .tier-D { color: var(--crimson); border-color: var(--crimson); }
-
-    .wr-high { color: #4ADE80; font-weight: 700; }
-    .wr-mid { color: var(--text); font-weight: 600; }
-    .wr-low { color: #F87171; font-weight: 600; }
-
-    .maps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 16px;
-      margin-top: 16px;
-    }
-
-    .map-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 16px;
-      position: relative;
-    }
-
-    .map-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 4px;
-      height: 100%;
-      background: var(--gold);
-    }
-
-    .map-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-    }
-
-    .map-title {
-      font-size: 16px;
-      font-weight: 800;
-      text-transform: uppercase;
-    }
-
-    .map-mode {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .map-wr {
-      font-size: 13px;
-      font-weight: 800;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 3px 8px;
-    }
-
-    .map-heroes {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .map-hero-chip {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .map-hero-chip:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(8, 10, 14, 0.9);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .hero-modal {
-      background: var(--surface);
-      border: 2px solid var(--gold);
-      width: 100%;
-      max-width: 640px;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 24px;
-      position: relative;
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .modal-close:hover {
-      border-color: var(--crimson);
-      color: var(--crimson);
-    }
-
-    .modal-hero-header {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding-right: 105px;
-    }
-
-    .hero-avatar-box {
-      width: 80px;
-      height: 80px;
-      flex-shrink: 0;
-      background: var(--bg);
-      border: 2px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .hero-avatar-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .hero-avatar-fallback {
-      font-size: 24px;
-      font-weight: 900;
-      color: var(--gold);
-      letter-spacing: 0.05em;
-    }
-
-    .hero-realname {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-      font-weight: 600;
-    }
-
-    .modal-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 18px 0;
-    }
-
-    .stat-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 12px;
-    }
-
-    .stat-label {
-      font-size: 11px;
-      color: var(--muted);
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-
-    .stat-val {
-      font-size: 20px;
-      font-weight: 900;
-      margin-top: 4px;
-    }
-
-    .modal-block {
-      margin-top: 16px;
-    }
-
-    .modal-section-title {
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--gold);
-      letter-spacing: 0.05em;
-      margin-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 4px;
-    }
-
-    .info-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 12px 14px;
-      font-size: 13px;
-      color: var(--text);
-    }
-
-    .guide-box {
-      border-left: 3px solid var(--crimson);
-    }
-
+  ],
+  "roles": [
+    "Все классы",
+    "Авангард",
+    "Дуэлянт",
+    "Стратег"
+  ]
+}
+<title>Rivals Database — Marvel Rivals</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#090b10;--panel:#11151e;--panel2:#171d29;--line:#252d3c;--muted:#9aa5b5;--text:#f4f6fb;--red:#ef3340;--cyan:#63d9e8;--green:#62d6a2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#35151d 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1200px;margin:auto;padding:0 24px}
+header{height:76px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;position:sticky;top:0;background:#090b10eF;backdrop-filter:blur(16px);z-index:10}.nav{display:flex;align-items:center;justify-content:space-between;width:100%}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.08em}.logo{width:34px;height:34px;background:linear-gradient(135deg,#ff4b55,#9d1225);clip-path:polygon(0 0,100% 0,78% 100%,0 78%);display:grid;place-items:center;font-weight:900}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.2em;margin-top:3px}.navlinks{display:flex;gap:8px}.navlinks button,.ghost{border:0;background:transparent;color:#aeb7c5;padding:10px 13px;border-radius:8px}.navlinks button.active,.navlinks button:hover{background:#ffffff0d;color:white}.hero{padding:70px 0 38px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}.eyebrow{color:var(--red);font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}.hero h1{font-size:clamp(42px,7vw,76px);line-height:.96;letter-spacing:-.065em;margin:16px 0}.hero h1 span{color:var(--red)}.hero p{color:var(--muted);line-height:1.7;max-width:570px}.hero-art{min-height:260px;border:1px solid #ffffff12;border-radius:18px;background:linear-gradient(140deg,#28151c,#111722 55%,#14252c);position:relative;overflow:hidden;display:flex;align-items:end;padding:24px}.hero-art:before{content:"R";position:absolute;font-size:280px;font-weight:900;color:#ffffff08;right:20px;top:-70px}.art-label{position:relative}.art-label b{font-size:25px;display:block}.art-label span{font-size:11px;color:#aeb7c5;letter-spacing:.15em}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:15px 0 48px}.stat,.panel,.hero-card{background:linear-gradient(145deg,#151a25,#10141c);border:1px solid var(--line);border-radius:13px}.stat{padding:18px}.stat label{font-size:11px;color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:8px;letter-spacing:-.04em}.section{padding:20px 0 55px;scroll-margin-top:90px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px}.section h2{font-size:28px;letter-spacing:-.04em;margin:7px 0}.section-head p{color:var(--muted);font-size:13px;margin:0}.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:17px}.field{background:#111722;border:1px solid var(--line);color:white;border-radius:8px;padding:11px 13px;outline:none}.field:focus{border-color:#a63a47}.search{flex:1;min-width:190px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.hero-card{overflow:hidden;cursor:pointer;transition:.2s}.hero-card:hover{transform:translateY(-3px);border-color:#75404a}.portrait{height:155px;background:radial-gradient(circle at 65% 25%,#56313c,#1b202b 48%,#11151e);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.portrait:before{content:attr(data-mark);font-size:95px;font-weight:900;letter-spacing:-.1em;color:#ffffff18}.role{position:absolute;left:12px;top:12px;font-size:10px;padding:6px 8px;border-radius:5px;background:#090b10b8;color:#e5e9f0}.cardbody{padding:15px}.cardtop{display:flex;justify-content:space-between;align-items:start;gap:8px}.cardtop h3{margin:0;font-size:17px}.real{font-size:11px;color:var(--muted);margin-top:5px}.win{font-weight:800;color:var(--green);font-size:19px}.win.low{color:#ff9b85}.micro{font-size:10px;color:var(--muted);margin-top:9px}.bar{height:4px;background:#252d3c;border-radius:9px;margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#e52d3b,#f58c68)}
+.panel{padding:19px}.table{width:100%;border-collapse:collapse;font-size:13px}.table th{text-align:left;color:var(--muted);font-weight:500;font-size:11px;padding:12px;border-bottom:1px solid var(--line)}.table td{padding:13px 12px;border-bottom:1px solid #ffffff0b}.table tr:last-child td{border:0}.pill{font-size:10px;color:#dce3ee;background:#242b38;padding:5px 8px;border-radius:5px}.notice{padding:12px 14px;border:1px solid #765c2b;background:#33281766;border-radius:9px;color:#e8c98b;font-size:11px;line-height:1.6;margin:15px 0 0}.detail{position:fixed;inset:0;background:#000b;z-index:20;display:none;align-items:center;justify-content:center;padding:20px}.detail.open{display:flex}.modal{max-width:720px;width:100%;max-height:90vh;overflow:auto;background:#111722;border:1px solid #394252;border-radius:16px;padding:24px;position:relative}.close{position:absolute;right:15px;top:13px;border:0;background:#252d3c;color:white;border-radius:8px;padding:8px 11px}.modal h2{font-size:32px;margin:8px 0}.modal p,.modal li{color:#b6c0ce;line-height:1.65;font-size:13px}.modal h4{margin:22px 0 8px}.empty{color:var(--muted);padding:25px;text-align:center}.footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);font-size:11px;line-height:1.7}.hidden{display:none}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:48px}.hero-art{min-height:180px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.navlinks button{padding:8px;font-size:11px}.brand{font-size:12px}.section-head{align-items:start;flex-direction:column}}
+@media(max-width:480px){.wrap{padding:0 15px}.grid{grid-template-columns:1fr 1fr;gap:8px}.portrait{height:120px}.portrait:before{font-size:70px}.cardbody{padding:11px}.cardtop h3{font-size:13px}.win{font-size:16px}.real{font-size:10px}.navlinks button{font-size:10px;padding:7px 6px}.hero h1{font-size:47px}}
+</style></head>
+<body>
+<header><div class="wrap nav"><div class="brand"><div class="logo">R</div><div>RIVALS DATABASE<small>MARVEL RIVALS · FAN PROJECT</small></div></div><nav class="navlinks"><button class="active" data-go="home">Главная</button><button data-go="heroes">Герои</button><button data-go="analytics">Аналитика</button></nav></div></header>
+<main class="wrap">
+<section class="hero" id="home"><div><div class="eyebrow">THE ULTIMATE FAN DATABASE</div><h1>KNOW YOUR<br><span>RIVALS.</span></h1><p>Энциклопедия героев и аналитика Marvel Rivals. Изучай персонажей, сравнивай показатели и находи подход к каждой карте.</p><button class="field" style="background:var(--red);border:0;font-weight:700" onclick="go('heroes')">Открыть каталог&nbsp; ↗</button></div><div class="hero-art"><div class="art-label"><span>HEROES · MAPS · META</span><b>Твоя база знаний о Marvel Rivals</b></div></div></section>
+<section class="stats"><div class="stat"><label>ГЕРОЕВ В КАТАЛОГЕ</label><strong id="heroCount">—</strong></div><div class="stat"><label>ИГРОВЫХ КЛАССА</label><strong>03</strong></div><div class="stat"><label>КАРТ В БАЗЕ</label><strong id="mapCount">—</strong></div><div class="stat"><label>СРЕДНИЙ WIN RATE</label><strong id="avgWin">—</strong></div></section>
+<section class="section" id="heroes"><div class="section-head"><div><div class="eyebrow">CHARACTER DATABASE</div><h2>Герои</h2><p>Выбирай персонажа, изучай его способности и показатели.</p></div><span class="pill">КАТАЛОГ</span></div>
+<div class="filters"><input id="search" class="field search" placeholder="Поиск героя или настоящего имени…"><select id="role" class="field"><option>Все классы</option><option>Авангард</option><option>Дуэлянт</option><option>Стратег</option></select><select id="sort" class="field"><option value="win">Сначала высокий винрейт</option><option value="pick">Сначала популярные</option><option value="name">По имени</option></select></div><div class="grid" id="heroGrid"></div>
+<div class="notice">Демонстрационный каталог: набор персонажей и цифры в этой версии нужны для проверки интерфейса. Перед публикацией замените их на полный проверенный набор данных.</div></section>
+<section class="section" id="analytics"><div class="section-head"><div><div class="eyebrow">MATCH INTELLIGENCE</div><h2>Аналитика</h2><p>Сводные показатели по классам и картам.</p></div><span class="pill">DATA LAB</span></div>
+<div class="panel" style="margin-bottom:14px"><h3 style="margin:0 0 12px">Винрейт по классам</h3><table class="table"><thead><tr><th>Класс</th><th>Героев</th><th>Средний винрейт</th></tr></thead><tbody id="roleRows"></tbody></table></div>
+<div class="panel"><h3 style="margin:0 0 12px">Статистика карт</h3><div class="filters"><select id="mapMode" class="field"><option value="all">Все режимы</option><option>Конвергенция</option><option>Доминирование</option><option>Конвой</option></select></div><table class="table"><thead><tr><th>Карта</th><th>Режим</th><th>Винрейт</th></tr></thead><tbody id="mapRows"></tbody></table></div>
+<div class="notice">Винрейт карты и винрейт героя — разные метрики. Фильтрация «герой + карта» появится после подключения источника, который публикует совместную статистику по матчам.</div></section>
+</main>
+<footer class="footer"><div class="wrap">RIVALS DATABASE · Неофициальный фанатский проект. Marvel, Marvel Rivals и связанные материалы принадлежат их правообладателям. Проект не связан с Marvel или NetEase.<br><span id="dataNote"></span></div></footer>
+<div class="detail" id="detail" onclick="if(event.target===this)closeDetail()"><div class="modal"><button class="close" onclick="closeDetail()">Закрыть ✕</button><div class="eyebrow" id="dRole"></div><h2 id="dName"></h2><div class="real" id="dReal"></div><p id="dDesc"></p><div class="stats" style="margin:18px 0"><div class="stat"><label>WIN RATE</label><strong id="dWin"></strong></div><div class="stat"><label>PICK RATE</label><strong id="dPick"></strong></div></div><h4>Способности</h4><ul id="dAbilities"></ul><h4>Team-Up Abilities</h4><ul id="dTeams"></ul><div class="notice">Описания в этой сборке — краткие демонстрационные тексты. Для финальной версии будут сверены с официальными материалами игры.</div></div></div>
+<script>
+let DB;
+async function init(){try{const r=await fetch('data.json');DB=await r.json()}catch(e){document.getElementById('heroGrid').innerHTML='<div class="empty">Не удалось загрузить data.json. Откройте сайт через локальный сервер или GitHub Pages.</div>';return}
+document.getElementById('heroCount').textContent=String(DB.heroes.length).padStart(2,'0');document.getElementById('mapCount').textContent=String(DB.maps.length).padStart(2,'0');document.getElementById('avgWin').textContent=(DB.heroes.reduce((a,h)=>a+h.winRate,0)/DB.heroes.length).toFixed(1)+'%';document.getElementById('dataNote').textContent=DB.meta.source+' · '+DB.meta.updated;
+['search','role','sort'].forEach(id=>document.getElementById(id).addEventListener(id==='search'?'input':'change',renderHeroes));document.getElementById('mapMode').addEventListener('change',renderMaps);renderHeroes();renderRoles();renderMaps()}
+function renderHeroes(){let q=document.getElementById('search').value.toLowerCase(),role=document.getElementById('role').value,sort=document.getElementById('sort').value;let arr=DB.heroes.filter(h=>(role==='Все классы'||h.role===role)&&(h.name.toLowerCase().includes(q)||h.realName.toLowerCase().includes(q)));arr.sort((a,b)=>sort==='win'?b.winRate-a.winRate:sort==='pick'?b.pickRate-a.pickRate:a.name.localeCompare(b.name,'ru'));document.getElementById('heroGrid').innerHTML=arr.length?arr.map(h=>`<article class="hero-card" onclick="openHero('${h.id}')"><div class="portrait" data-mark="${h.portrait}"><span class="role">${h.role}</span></div><div class="cardbody"><div class="cardtop"><div><h3>${h.name}</h3><div class="real">${h.realName}</div></div><div class="win ${h.winRate<50?'low':''}">${h.winRate.toFixed(1)}%</div></div><div class="micro">WIN RATE · PICK RATE ${h.pickRate.toFixed(1)}%</div><div class="bar"><i style="width:${h.winRate}%"></i></div></div></article>`).join(''):'<div class="empty">Ничего не найдено.</div>'}
+function renderRoles(){let roles=['Авангард','Дуэлянт','Стратег'];document.getElementById('roleRows').innerHTML=roles.map(r=>{let a=DB.heroes.filter(h=>h.role===r),avg=a.reduce((s,h)=>s+h.winRate,0)/Math.max(a.length,1);return `<tr><td>${r}</td><td>${a.length}</td><td><b>${avg.toFixed(1)}%</b></td></tr>`}).join('')}
+function renderMaps(){let mode=document.getElementById('mapMode').value,a=DB.maps.filter(m=>mode==='all'||m.mode===mode);document.getElementById('mapRows').innerHTML=a.map(m=>`<tr><td>${m.name}</td><td><span class="pill">${m.mode}</span></td><td><b>${m.winRate.toFixed(1)}%</b></td></tr>`).join('')||'<tr><td colspan="3">Нет данных</td></tr>'}
+function openHero(id){let h=DB.heroes.find(x=>x.id===id);if(!h)return;document.getElementById('dRole').textContent=h.role;document.getElementById('dName').textContent=h.name;document.getElementById('dReal').textContent=h.realName;document.getElementById('dDesc').textContent=h.description;document.getElementById('dWin').textContent=h.winRate.toFixed(1)+'%';document.getElementById('dPick').textContent=h.pickRate.toFixed(1)+'%';document.getElementById('dAbilities').innerHTML=h.abilities.map(x=>'<li>'+x+'</li>').join('');document.getElementById('dTeams').innerHTML=h.teamUps.map(x=>'<li>'+x+'</li>').join('');document.getElementById('detail').classList.add('open')}
+function closeDetail(){document.getElementById('detail').classList.remove('open')}
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});document.querySelectorAll('.navlinks button').forEach(b=>b.classList.toggle('active',b.dataset.go===id))}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));init();
+</script></body></html>
